@@ -42,8 +42,9 @@ La ventana de detalle se arma sola con ese contenido; no hay que escribirlo dos 
 
 Aparecen en varios lugares. Use "buscar y reemplazar" en `index.html` para no olvidar ninguno:
 
-- **WhatsApp:** `5491125901712` está en tres enlaces (formulario, pie y botón flotante). Va solo con números, con código de país. En el pie figura además escrito para leer: `+54 9 11 2590-1712`.
+- **WhatsApp:** `5491125901712` está en tres enlaces (formulario, pie y botón flotante). Va solo con números, con código de país. En el pie figura además como texto visible.
 - **Correo:** `lumbresolutions@gmail.com` está en contacto y en el pie.
+- **Teléfono:** el pie dice `[pendiente]`. Reemplácelo por el número o borre esa línea.
 
 ## Formulario
 

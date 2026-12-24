@@ -47,4 +47,4 @@ El sitio se sirve desde la raíz del repositorio con GitHub Pages. `.nojekyll` i
 
 GitHub Pages guarda los archivos en caché unos 10 minutos, así que un cambio puede tardar en verse. Para comprobarlo antes, recargue con Ctrl + F5 (Cmd + Shift + R en Mac).
 
-La dirección del sitio aparece en `index.html` en `<link rel="canonical">` y `og:url`. Si se pasa a un dominio propio, hay que actualizar las dos.
+La dirección oficial, la que leen los buscadores, está en `index.html` en `<link rel="canonical">` y `og:url`. Hoy las dos apuntan a `https://bautistajoven.github.io/lumbre_pagina_principal/`. Si el sitio oficial pasa a ser este, o un dominio propio, hay que actualizar las dos.
