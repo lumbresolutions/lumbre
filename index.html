@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action https://script.google.com https://script.googleusercontent.com"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action https://script.google.com https://script.googleusercontent.com"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Lumbre · Soluciones tecnológicas a medida para empresas</title>
@@ -18,11 +18,424 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bautistajoven.github.io/lumbre_pagina_principal/" />
     <link rel="canonical" href="https://bautistajoven.github.io/lumbre_pagina_principal/" />
-    <meta name="theme-color" content="#070c1f" />
-    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
-    <script src="assets/js/portada.js" defer></script>
-    <script src="assets/js/main.js" defer></script>
+    <meta name="theme-color" content="#0b1230" />
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAWcUlEQVR42u2be6xld3XfP2v99j7nvmbGxmNjM7ZHwQ8MpmnBlFYhMEPUNm0lklThTps2bRWiGpoqQlVJpbaid24lWlSpaSEJUmh4RJQmzG0aoE5LW0I9RQ3QgoBQQyAY8TDY2PgxM/d1zv791rd//PY+51x78HPcqFKPdDRz75nZZ//Wb631fazfNv6oXpKdOH1nOrv56gzwZ95695FztvQGLN5EmT64NJ68+uN/94X3AWCmZ+s2mj+Kha9v4Vtm5SzkH37HNy4vO+l1D2Ovx5qbYrqPtytHY8oNmN27vn4mbUH5fz8ACwvfgvIj/+ru525PRj+7e8Hf0IxWr6PbJaY7Bdw13euK7d0HsPWiu/Rs3pY96wvf2PATnPQh1X/kX3z52IWy+row/zlvlq8u012imxR3NyQjtWYq91y5Mrn1I2+8+TySPZsl8OwFYEO+fiu2dcoKwIm3feXa6WTl54rib2m0drRMdlCeFswcbLiP4qOVFHn/f3z2Hxz/4Wd78c9OCWxs+Pqtp23rlJUt4FX/5K6bJu3a7dv79jM+Wrmi7O+g3UeKYY55OlglwlKDdfE9gPUt/Nms/0sfgA05mxZbbPKqt375hTsx/vld/KdstHZZTM5Tth8u5uZgCTPQRTbXjLb1e579frTlW+vr0VzKi2IWf3LjczeTjvy981N+Oo1WVvJkG3UPZTdLmCULgz6rzezg7pvJzMiTnW8B3H/XnXapmu/9V2JXnURbZgUzDZl1aQKwfiZhVl765i/8aOeXncHbw2VygejOZZyEWSMJDGRgMpS00IgMM0OSSYUU0wee8WIfQFvrxOJih6b3l++78NzC+PlHJ7t/cGkCcGY9hOwl/+irm0rN4bL9yJTkLWYNURceZhjzRSt6fmOGEGZg4OQJ7crlXwE4yck4+zi9hltP24krsbMPIE4d3Nnh9Zq7LzxX4sWdNbck020lykse2UnXNiM/+q1p+4VLgAJ1T0+c2GgefPlP/z5tc4vKVObmuOr+mjGs0EyY2eyNGSFhjtyTOaVb5eEXnf2Ht331oihw5kzi1KlyMTj7U1/eOUYpNxbXba03P2il3NImuyG146PtuK3/cFpgOoVEEOW7lyADagzPnt0sL/rjP7nr7WVGSKKmev1YyNUvGGQ1F8xVA4IREVgaIZUHL5uc/97j9JliwPG7HjreTuKmJuwljNKtbnrhbi43uTWXt0vLFKDJmdx1xHRfeXc33Azvu+/S8qFk3e4vXooS0LBTZW9/l1UhhWqzsxqgPg4yIXdQ1JqPusHmwoIwS0nBPR/afPUjs3Q5uHhd89kHfiLSypv3p90N06Y5Ml5aIxFY6fDphJR3pcleSS7LJGvcrcHM8VS3qsjHSz7d27k3oV+/ND3gdF1f3t89nwJUBN6vvd/xCnkGIYwaCFvoB0ggp8mTR2qNh7NpMUt7iOOfffhP7Bi/jQFdh3cRMZlEi9EY7jXlLPXNPRGEjOxGK0MWhFGataWGnb0PfuSGlQf8kgTgi1sG0O3vT1RAYf2iQCEUIqIuVEU1CBJEQAgCCJfMyT7+AsAJ7pzf25VXGmbafuj8z8RombJ9YSqFJHNJTUZNEZ5l1hl0QIdTZBSJEsHUggxkLE139ovQe6Hu0yVBAYCye/6wuq5WRYgoqhtb6sJV6oJD/a4H9XclkKIGaNp97THd/uTJsvzyv3Rt+d7Df529XVlEa8IKooTIEp0Kobrjner3ZaCECAWSyEGx5UNW8vTO/3LD6v/c2JA/xQBsOCc2mtr5H/vKu7tWug5FYFF3OkqgiLrYGLJDqIiI2j4kgyiukhm77ge46taTQ/07Zko3Hn+LH778ckqOQTvMOoQgsH7BQRF0ou6+VVwsCqIUC4lUmncA3HnyzqcQgPX1BJvB2c288NUHAzC9MNKkqzdUAvVBIIQiZuVAWJ/2w+8DBa7JnqZp+W6ArbsQ6+uJzc186FV//jV25Ll/I5q2qOQEEBEgIUQgCtR6lwiJALIga8gSQuOx552dr68eWfkIwNmTJ0vzpHZ9A9jcLNe/cuOlhUM/3uaH3/31T7zlGz0HAE8CPE8eOZKnHe2otXpzURudO+ZWt4pAxQ42SSRLjUXWBU2+d++sr2xtxfL6649p+9yv+uXXKMwsEVTgrEkYC5I2erbZqaZFGj4x8BwaHVpG+fy77jhmu+tS2jIr/oQUl81gczOe94q3/J0co7PWjv7x1Ef/rH5+ynuIAmhjuntYkwkmBxkWQxOMWdoPqR+zjDCioAgH4pF2pdsG4EV3GYJmOn2Pj5euiedcE1Jx9dcelj0s3kJI6hMuyAqKggLkkNSkNLlwfttG7XsAtk6f1uNpAWP9jLN1qlx5YuPqJje/hKXXRuxLkwvZpD/GxoazuVlgw2FTrKxcHtq/TDljpczAX+6Yam0a4O596npPgQNzhDkx3bv/U2/90xfs9ttbNje7tc/97D83tz9rbcp25GhDlNktV6olZDUXwua0ZBagHn4lIq2updi78OFPvmD124ts0i/KsUFsnSpXv2LzL7Rd86lk7Wsj7xWEIJqQXX31706vqFnwxfrVzfNWTXkUZUqUUrMihBdBFlYqa1bUm49SanNU1HomAXavbWwY73xnd9mPv+7nU9v8Avs7hSNXN4zXSCp1fTNNYZVt9pBrmi9IqpmWQxTC82SvlKRffnw/4MRGw+Zmvua221d8fP1miDeBiLyfMWsqaSkYdnQUdgx4gPtfZADt6tEjFtMlplOUCzZq+t1Qvbk57SFcOJUFqm6YwHHaP2BzMw7/xBv+tpK/XbkrIOeKY0CqaCEt+Ajzqxo9NgwB6jVGQLGVtZT39z59921XfGKg048KwKzR5etfufHSotGvurUvU7fTx3UhUFLxZikV9ELgc3z7oQTkxlaOGXiUEirFZ4s3r5eQoAyaqNeFtQEir7uVJt031n7sr7zWR0vviG4Swt2b1nT5MShC5phU78gO+AgLZTGEo88TifCEq/zaDFYXFGPD+npia7OwCcdecfqNJdp/KvOVMt3NcmsGV9579OqTjijdDQA3Al8FaMfHIEMUldLhtgQxmB6LlN7xGHRkn7NB0v4+33vwo7/gafVaRa7VLYzxEXToKIoOs9F80TOhtSjKHmWwINlonLR97tujNfvAABYHS2Brqxw/8aarczn8dtl4XWWCogt8vuuyGgBXFSWBEP4ChsUDWLrelCsYTQsWhiSk8ij3R0izCGDyChh5SvHJcfMWZPKUjDwhDl9NGR/CSq4Nb9hl9RTabWHnF501Q1BsZbVh9/z7vvzCoxeQ0mL6A/h1P/TmV3bl8o/jS+vR7WWiyGqJ1phqnsHqsV3RoWI3A3Ds9wtAcrsWFURQ8rTCnPp4y2alq0EU9e+hWSk6FNvCGmFuWEIEXHY1pKb+Xf1uyGe7XYM8fy9kgDBLbJ/bX7G9d/fQ8JhIeUf6ILIbY7qbzWh6m2K26J5hIErl6yqm0qGI511+2+1HOHs2A5g310kZSmfKuVd9NhT6wuI5EIyIggki9gmmZp5s6GgpJXjONTWLNIirPgDyen+yWYAX4RFUWD1klnXH11563R9W9mTxmABYlMPkaRg0tniRXrEMUCVlUIYIV+lA3bGW1esBjh//m0uEX0dkoHOKUFehsGaCZplEzHcrSvSpbH0AMpAwq9xBS2vE4SuxLg++So/r0WdNgnAIr6W0UB0KObkjWfevAWPr4jMQl/t/sDTymmNDStUbtSiYOkRmHpyAksO9Mbd0M8DDq7vX4roGRS9xQbnrv2DoHQvfGr0yRPObjl0w1VGBp6qcVo7AaA1Kntd2ryGG+rIDWeUoHEUqjFeN/d3PPa+5978hwanH7j6AJ8W7pCJRHVmUoV+0CKJvWoqCSq5cngjhSPGDAKXYde7tiqoGNsmIPK1gNKvN/s/BA+i5u3rmFtqrEFndc1ygI1cjb7CIaqENGC/hqsGY1X+o/5mqRkdja8x/+TMve1nHnXemi9U/QGPa/ljo0FcwfwFRoqLyYgMYyoEhSRBYUaGUeH4VAVxHcgiFNE0GxGSK1gbFNgefiKi9wQfwGoKxW41SnCDAG3TkGma9byF7jIoGtQXM2M+A+2Lcptg+9+3W9n+7sqfvP13yez75L/dg+mHcUETMJKuGne/NCqIvwermWGSSuLGHnFuwRE2igskouespbh/LYfcHKBx4XAARiP1+TFitMhsvo7XLatbFUPvCBjdplvqaBbfPhGBpCSz+zT0/dP1DbFU/4fsGACBl/3fqppJKqnU/NL8+CAyuSu9qRDGiw+B6bru9Lc5N4BgOkWtXLgGl3qiFzzTAvJdpXrdk8CmWWizV9Gf5MDFe6/uQ4/IZv9Og+RVYCSz63qOQzNy2d/KR6d6vV63C4w5XHWT3fKb9tPL0U2bJgih1t+tFParUdAWu/svAFAVFPnrlXnNcao+rGvsemlZkKoXophAJSt8YZbOddHnPKa16Zt5h3mDu1SZfuwJSiy9ge/S6gr7mKerhutcbobDlVbOSP/bNkz/wJTY2/GLQdzAAJ05XzY+9H6V5kxrgpsf/+qVlaIimKCBGuF5pno6JBrwxotT6zEF0XYVCxaxJxWCL9bq9rq8gh+RLmLdYailHrpr3jwMOfF+MOmisWgiLMC+ZtsSvCODW0084+HHO9hUUkztUJnsGSRGy0OBaggYSFKhne8OfObq/b9hRB8wakwq9MYMmufcDe7gKYTEQo17USIRPsVQbn1vCxkvEynN6yrzooDK32IbuD0MggnbZ2N3+0nVH7vtPSMYpK08cADaDjQ3/7uff9nVRPipLQiUG5jdw98rpMzN3k0qOmnblFk/tyNyq2cG885eca6oO+nxOAWfQaDJkU5SA5LgDy2uU0RKUwkIXnTe9RxGqGscQ47Etmd61AH1P8nzAF2+1HqLe726vYSZW1HtuwtS7b31TtJkTRlhqXQqwpu5QCUxGlI4oue/uc7FmM1ouTKm6QqkeGTB1lNUrkLVYZEiLBkj9UmOB2UtVrzZtsu1z90vT9z0R9D02AFunAmA0zh+d7pf7Mb8KdZI0x4+BzCwCs4A0cseJqN0em4sSdQV1BUu9MeneU3f1gqZP6SbjzQiySB7k5SMLU+QKlUbCS88cBkO1OikoVHxttbHJzm9898/deP/FVN/jwiBUC/o7/+tXHoT4oJtDRFTzISAKRPQ21qARenlqTX17qm+j/p96Z6jrsDBsZoTGzC5jYHJNxn1E8gZGY/LyIRQFFvn/DPP7mUNhdj1B0s52buLCe2duyJN8zT3BrT49S34fZSpTVReVdAShgks95va17L2EkM+CcMCZkaom6L1AirAiLGsmkxFoVEvAvSHGa3TNcuUiM5NzNl3vWeUBplpsedVSnv73B370BZ9jY8OeCPouHgC2ArAHrrzmk6F8lzBT5Bgs7UqJe+LRj7Mwr4RHgXsDNgJ81pys1wQRpaZx1DFNKswmR2YFH4GllpQayvgI0TvHtsCBzaJnoBrSfvASjAgas1/kSULf9wkA4sSJxNnNrBK/VXdXod5y9aKZIRKWwQpmqaY0QI/f1vi80Zl6KhsHTIvKbHto9aAZJbwZ4alhOl6pwRoIji1YXj0HUN8IvUTYaMljf/tLV+1u/9cKfcTTDQCcPRn9hOMD0U2mgoaQrPQLYOAA1dc389nvhhRNKytYsgqhdeiBcumJVK8NeslMBrOCtYZbQ2nGTNolDM1urPqRtWlGP3WOmcMUolkiEe/+4qkXTyv0PbVzhY+aC2wG4Pf94fu+JOXfMyUUJaQ827HawDK4V9iD2RzALTFaPjJTa7WnBFHywqg8iACr82w8RU1/WvJoTPYGj1r0BgtssNpnHtTPQ8JHyXfOPbi6r8r7T558ymcKHzsYOXHCq5FRPlAbXr/rDEHoBxo+WghIFVCWGpqlFWwhC6s5VQ5w+EEYqQQ2Fk2TcEtkXyLM6wGKPs1nTdXm1+vJYWG8ikf54H2nbn6AM0pP51TpYwNw9s4axbT04RI75zElSYp68qFXh7Vpoeghr37WtMukdjwTu6juoko362a2wOmlwJcgNQl3I3tbm6MedQZLNthViwo1abI7ddIvHYCxZxwATLDhD3753d8xuANzFDmGpqQomDeQmjk/R6h0eLuEp3G1VRdmFKGueooLOzsb/i8byROklqn3Unio/VxLydBsiALCQsXGq+bd9OOP/OTzP8+G/GInx55mAAD6eR/+b6WMCIsoPZ8PlFKFuKj8vlpg+3jTkJLhswFuPxmaaQlbGFpUMmhLDVhLeEvH/NxQRMxVqFSPORXrD1jU8bhbeSfIuPXpH/r+PgHYCoDVafkYpdztPeOpja3gabTAzytMljythoilwbybTyyrkYovDEeIekyuXWpIOPskcqjyjBwzDhCz+tfgxQXtOLG7/ZWrVv1DwPc1PJ9BABCsp3vu2doz2YeNBpMCVbvLrJ2zsV6dRSmoH3/XqfTM7u2Boywkfk+CkpGWawPckaqJsnhwaqY5bA6jJeSjJRqzX/vqX7x5whn8qVDfJxuAuQtDfn8uexmVpChgCZlTS6IMZ9yQSvUJzYfRykzw1FliXhjqVg/fR8ZoqUXeMs3ChgM9vfwP9bZaUc//Q0rJtXvh/CoP/SYAd51+Rs8TPE4Atgpg5775wc9YxKexZIpSwAcf9wAsWQmi263S16161oPqM0Pqd3foAxH4UsNovEQXMM2i6XG+ZkDMGGQFFUOh0NKKpZj+++/81Mu/xfqZxOZmPEsBADiR6vjIf7P6IGXh4Q5YPO8mE93+hcriXIssoGZECEo+AIPtSkszGrGb52SpHnXrVd6gO3oPAnDf3y1mk7eBjPVnfsLvCQJwtsJvtg+VvL8DkcyTrCc/88lMXWTeu4Byhy0ePjPNyUvpeqJasXx0aEzTjNmeTCBKL5qqYvQ+7TUMT8IK41Xzkn/vkb/2ks+zcdqeLvQ9lR4QsOHnvvuhr8vid80agccsLatJXdWiJaaTPUqegLewcIhhKP5ShhN2BiTGa2NCzv7elIT1s8Ma1Ln5Sf9zrzoj3m6Gnqrqe9pNkP7IasJ/wzCrA/nFJjfQGiO6fTTZpWlswfebPwoTUShR+owR7dqYncmEaTfFzXpnd64ZLITlgmUFo1Hyve2vr+Sv/UfgKau+ZxCAs9WIGqf/HGX/O+buw+mbelaAmWGhnOn2zpH6ErCetMyroTpJYHiC8cqICzs7FM2nTsymPweOvgXtGm7te+99/Y/tckb+VFXfMwhA5QTnvvk7Dwvd0T/hURYndrNJD2Ky9zBu8yMwM33SMxuVjAX4KOFLiUd2titqqJIm9e9hcmyScG/YO39hteT3VOjjkj1K95TOCqfofqs3/d1mz7/MA2Fu6nbP9aA9G2TNT3AhFJ2IQrPUMvXChd0dUv/YDMOBpNoMKuCWKLa8BooP3fv6F3+TM0qzY/T/9wKwVUB2/qH2Y2Hxv7HGpdlTPpXv1yOz1k12TKUzvJmNumWOVAefEcVKziwfXmW/TNnPXT0CY6mn0ZUZWn9rMhrKhFGKdz4T1ff4tviTep1yOJvxv/oBovyAo/1ADQocQ/Vcz7lusttZ2b3MvW1MRf1YIQytykyS7ebJJI1XPe13O53nIFma0yotPoij8KYd+f7OZ9540+98YhPZM+H9//91kdf/ATm6aEIIBHWaAAAAAElFTkSuQmCC" />
+    <style>
+/* ===== Base ===== */
+:root {
+  --noche: #0b1230;
+  --tinta: #18213d;
+  --texto: #3a4f6b;
+  --azul: #0071e3;
+  --enlace: #0b5fc4;
+  --celeste: #5aa9ff;
+  --claro: #eef4fb;
+  --borde: #d3e0f0;
+  --verde: #11713a;
+  --cabecera: 76px;
+  --boton: linear-gradient(120deg, #0a74e6, #1c3fa8);
+  /* La cabecera y la portada comparten esta luz, así no se ve un corte entre las dos. */
+  --luz: radial-gradient(60% 70% at 88% 0, #2f8cff55, transparent 70%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  scrollbar-color: #6f86b3 var(--noche);
+  scrollbar-gutter: stable; /* el lugar de la barra queda reservado: nada se corre al abrir una tarjeta */
+  -webkit-text-size-adjust: 100%;
+}
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  background: #070c1f;
+  color: #eaf2ff;
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+a { color: inherit; }
+img { max-width: 100%; }
+ol, ul { list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+#proceso :focus-visible, #preguntas :focus-visible, .hero :focus-visible, header :focus-visible, footer :focus-visible, dialog :focus-visible { outline-color: var(--celeste); }
+svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.w { width: min(1140px, 100% - 40px); margin-inline: auto; }
+section { padding: clamp(64px, 8vw, 112px) 0; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; letter-spacing: -0.025em; }
+h1 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 14px; }
+.salto { position: absolute; left: -999px; }
+.salto:focus { left: 8px; top: 8px; z-index: 30; background: #fff; color: var(--tinta); padding: 8px; }
+
+/* ===== Botones ===== */
+.boton, .wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, translate 0.2s;
+}
+.boton { background: var(--boton); letter-spacing: 0.02em; box-shadow: 0 8px 20px #0071e340, inset 0 1px 0 #ffffff40; }
+.boton:hover { translate: 0 -2px; }
+.boton.claro { background: #0071e31f; letter-spacing: 0; box-shadow: inset 0 1px 0 #ffffff26; }
+.boton.claro:hover { background: #0071e347; }
+.boton[disabled] { opacity: 0.7; cursor: progress; translate: none; }
+.wa { background: var(--verde); }
+.wa:hover { background: #0d5c2f; }
+
+/* ===== Cabecera ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--luz) 0 0/100% 100vh no-repeat, var(--noche);
+}
+header .w { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: var(--cabecera); }
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; line-height: 1.2; }
+.marca img { height: 36px; width: auto; }
+.marca b { display: block; font-size: 1.3rem; }
+.marca small { font-size: 13px; color: #c4d6f5; }
+nav { display: flex; align-items: center; gap: 26px; font-size: 0.93rem; }
+nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+nav a:hover, header nav a.activo:not(.boton) { color: var(--celeste); }
+nav .boton, nav .boton:hover { min-height: 44px; padding: 0 18px; color: #fff; }
+#menu { display: none; place-items: center; min-width: 44px; min-height: 44px; background: none; border: 0; color: #fff; cursor: pointer; }
+#avance {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--azul), var(--celeste));
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+@media (max-width: 999px) {
+  #menu { display: grid; }
+  header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 24px 22px;
+    max-height: calc(100vh - var(--cabecera));
+    overflow: auto;
+    background: #0a1130;
+    box-shadow: 0 16px 24px #00000040;
+  }
+  header nav.abierto { display: flex; }
+}
+
+/* ===== Portada: queda fija y las secciones pasan por encima ===== */
+.hero {
+  position: sticky;
+  top: var(--cabecera);
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden; /* al bajar, el contenido crece apenas y no debe ensanchar la página */
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - var(--cabecera));
+  min-height: calc(100svh - var(--cabecera));
+  padding: clamp(32px, 6vw, 72px) 0;
+  color: #fff;
+  background:
+    var(--luz) 0 calc(-1 * var(--cabecera)) / 100% 100vh no-repeat,
+    radial-gradient(45% 55% at 25% 100%, #0071e326, transparent 70%),
+    var(--noche);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#0071e32e 1px, transparent 1.5px) 0 0/26px 26px;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 55%);
+  mask-image: linear-gradient(90deg, #000, transparent 55%);
+}
+.hero .w { display: grid; align-items: center; gap: 8px; will-change: transform, opacity; }
+.hero p { max-width: 44ch; margin: 22px 0 32px; font-size: 1.15rem; color: #cfe4ff; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.escena { display: flex; justify-content: center; }
+#red { width: min(520px, 100%); aspect-ratio: 1; }
+@media (max-width: 860px) {
+  .hero .texto { text-align: center; }
+  .hero p { margin-inline: auto; }
+  .acciones { justify-content: center; }
+}
+@media (min-width: 861px) {
+  /* El texto arranca en el mismo margen que el logo; la nube usa el espacio libre a la derecha. */
+  .hero .w {
+    --margen: max(20px, (100% - 1140px) / 2);
+    grid-template-columns: 1fr 1.35fr;
+    gap: 16px;
+    width: min(1360px, 100% - var(--margen) - 20px);
+    margin-inline: var(--margen) 0;
+  }
+  #red { width: min(780px, 100%, calc(100svh - 80px)); }
+}
+@media (max-width: 640px) {
+  .acciones .boton { width: 100%; }
+}
+
+/* ===== Soluciones ===== */
+main > section, #cat { position: relative; z-index: 1; }
+#cat { color: var(--tinta); background: var(--claro); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+#soluciones { padding: clamp(56px, 7vw, 88px) 0; }
+#cat h2 { max-width: 720px; font-size: clamp(1.75rem, 3vw, 2.5rem); }
+#cat .bajada { max-width: 60ch; margin-bottom: 40px; color: var(--texto); font-size: 1.06rem; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.card { background: #fff; border: 1px solid var(--borde); border-radius: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+.card:hover, .card.sel { border-color: var(--azul); box-shadow: 0 10px 26px #18213d1f; }
+.card summary { display: flex; flex-direction: column; gap: 13px; height: 100%; padding: 26px; border-radius: 16px; list-style: none; cursor: pointer; }
+.card summary::-webkit-details-marker { display: none; }
+.card summary .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #e1eefc; color: var(--enlace); }
+.card summary h3 { font-size: 1.24rem; line-height: 1.25; letter-spacing: -0.015em; }
+.card summary p { color: var(--texto); font-size: 16px; }
+.card .ej { padding: 11px 14px; border-radius: 10px; background: #f3f7fc; font-size: 15px; line-height: 1.45; }
+.card .ej b { color: var(--tinta); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { padding: 4px 10px; border-radius: 7px; background: #e6f0fc; color: var(--enlace); font-size: 14px; line-height: 1.5; }
+.card .ver { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; color: var(--enlace); font-size: 16px; font-weight: 600; }
+.card .ver svg { width: 18px; height: 18px; transition: translate 0.2s; }
+.card:hover .ver svg { translate: 4px 0; }
+.card .chev, .card .corto { display: none; }
+.card[open] { grid-column: 1/-1; } /* navegador sin <dialog>: la tarjeta se despliega en el lugar */
+.card[open] .detalle { padding: 0 26px 26px; }
+.card[open] .lead { margin-bottom: 18px; color: var(--texto); }
+.card[open] .tarjeta { background: var(--noche); }
+.ayuda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 28px; padding: 22px 26px; border-radius: 16px; background: var(--noche); color: #cfe0f7; font-size: 1.06rem; }
+.ayuda b { color: #fff; }
+@media (max-width: 999px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ===== Detalle de cada tarjeta ===== */
+dialog {
+  width: min(1040px, 100vw - 32px);
+  max-height: min(94vh, 900px);
+  margin: auto;
+  border: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--noche);
+  color: #fff;
+  box-shadow: 0 30px 80px #00000080;
+}
+dialog[open] { display: flex; flex-direction: column; animation: entra 0.28s ease-out; }
+dialog::backdrop { background: #0b1430d9; animation: fondo 0.28s ease-out; }
+dialog.sale { animation: entra 0.2s ease-in reverse forwards; }
+dialog.sale::backdrop { animation: fondo 0.2s ease-in reverse forwards; }
+@keyframes entra { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+@keyframes fondo { from { opacity: 0; } }
+.cabecera { flex: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 22px; padding: 28px 32px 20px; }
+.cabecera .ico { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--azul); }
+.cabecera .ico svg { width: 28px; height: 28px; }
+.cabecera h3 { align-self: end; font-size: 1.55rem; letter-spacing: -0.03em; }
+.cabecera .lead { grid-column: 2; align-self: start; color: #c4d6f5; }
+.cerrar { grid-column: 3; grid-row: 1; align-self: start; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ffffff1f; color: #fff; cursor: pointer; transition: background 0.2s, rotate 0.2s; }
+.cerrar:hover { background: #ffffff40; rotate: 90deg; }
+.cerrar svg { width: 20px; height: 20px; }
+.cuerpo { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 32px 32px; scrollbar-color: #6f86b3 transparent; }
+.tarjetas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tarjeta { padding: 22px 24px; border-radius: 16px; background: #ffffff0f; color: #c4d6f5; }
+.tarjeta .top { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 12px; margin-bottom: 12px; }
+.tarjeta .ico { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #0071e333; color: #4da3ff; }
+.tarjeta .ico svg { width: 20px; height: 20px; }
+.tarjeta h4 { font-size: 1.1rem; line-height: 1.3; letter-spacing: -0.02em; color: #fff; }
+.tarjeta p { line-height: 1.6; }
+.ofrece ul { display: grid; gap: 6px; }
+.ofrece li { position: relative; padding-left: 24px; font-size: 0.98rem; line-height: 1.4; }
+.ofrece li::before { content: "✓"; position: absolute; left: 0; color: #4da3ff; font-size: 0.95rem; font-weight: 700; }
+.resultado { background: radial-gradient(70% 90% at 100% 100%, #0f6f8f80, transparent 70%), #ffffff0f; }
+.resultado .ico { background: #6fe3f2; color: #0b2540; }
+.ejemplo { grid-column: 1/-1; }
+.ejemplo dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 28px; }
+.ejemplo dt { font-size: 0.93rem; font-weight: 600; color: var(--celeste); }
+.ejemplo dd { font-size: 0.98rem; line-height: 1.5; }
+.cta { grid-column: 1/-1; justify-self: start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: var(--boton); color: #fff; font-weight: 600; text-decoration: none; }
+@media (min-width: 700px) and (max-height: 760px) {
+  .tarjeta { padding: 16px 22px 18px; }
+  .tarjeta .top { margin-bottom: 8px; }
+}
+@media (max-width: 699px) {
+  .tarjetas, .ejemplo dl { grid-template-columns: 1fr; }
+}
+@media (max-width: 599px) {
+  dialog { width: 100%; max-width: 100%; max-height: 94vh; max-height: 94dvh; margin: auto 0 0; border-radius: 28px 28px 0 0; font-size: 16px; }
+  .cabecera { gap: 12px 14px; padding: 20px 18px 16px; }
+  .cabecera .ico { grid-row: auto; }
+  .cabecera h3 { align-self: center; }
+  .cabecera .lead { grid-column: 1/-1; }
+  .cerrar { align-self: center; }
+  .cuerpo { padding: 0 12px 16px; }
+  .tarjetas { gap: 12px; }
+  .tarjeta { padding: 18px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .cabecera .ico { grid-row: auto; }
+  .cabecera h3 { align-self: center; }
+  .cabecera .lead { display: none; }
+}
+
+/* ===== Cómo trabajamos ===== */
+#proceso { background: var(--noche); color: #fff; }
+.intro { max-width: 68ch; margin-top: 12px; color: #c4d6f5; }
+.pasos { display: grid; gap: 20px; margin-top: 32px; counter-reset: p; }
+.pasos li { counter-increment: p; position: relative; padding-left: 62px; color: #c4d6f5; }
+.pasos h3 { margin-bottom: 8px; font-size: 1.1rem; color: #fff; }
+.pasos li::before {
+  content: counter(p);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--azul);
+  border-radius: 50%;
+  background: #111a36;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 0 14px var(--azul);
+}
+@media (min-width: 900px) {
+  .pasos { grid-template-columns: repeat(4, 1fr); }
+  .pasos li { padding: 64px 0 0; }
+  .pasos li:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 56px; right: -8px; height: 2px; background: var(--azul); }
+}
+
+/* ===== Preguntas ===== */
+#preguntas { background: var(--luz), radial-gradient(45% 55% at 25% 100%, #0071e326, transparent 70%), var(--noche); color: #fff; }
+#preguntas .dos { display: grid; gap: clamp(28px, 6vw, 88px); }
+#preguntas h2 { margin: 0; text-align: center; }
+#preguntas .dos > div { width: min(1000px, 100%); margin-inline: auto; }
+#preguntas details { margin-bottom: 10px; border-radius: 18px; background: #ffffff0d; box-shadow: 0 6px 22px #00000033; }
+#preguntas summary { display: flex; justify-content: space-between; gap: 16px; padding: 14px 20px; list-style: none; font-weight: 600; cursor: pointer; }
+#preguntas summary::-webkit-details-marker { display: none; }
+#preguntas summary::after { content: "+"; color: var(--celeste); }
+#preguntas details[open] summary::after { content: "−"; }
+#preguntas details.cerrando summary::after { content: "+"; }
+#preguntas details p { padding: 0 22px 20px; color: #c4d6f5; }
+.otra { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 24px; margin-top: 34px; text-align: center; }
+.otra p { font-size: 1.06rem; color: #dbe8fb; }
+
+/* ===== Contacto ===== */
+#contacto { background: #fff; color: var(--tinta); }
+#contacto .w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 26px 72px; align-items: start; }
+#contacto h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+#contacto .sub { max-width: 46ch; margin-bottom: 24px; color: var(--texto); font-size: 1.06rem; }
+.oform { display: none; }
+.envio { grid-column: 2; grid-row: 1 / span 2; }
+.correo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--enlace); }
+.correo svg { width: 20px; height: 20px; }
+.despues { margin-top: 18px; padding: 22px 24px; border-radius: 14px; background: var(--claro); }
+.despues h3 { margin-bottom: 14px; font-size: 1.1rem; letter-spacing: -0.01em; }
+.despues ol { display: grid; gap: 12px; counter-reset: d; }
+.despues li { counter-increment: d; position: relative; padding-left: 38px; color: var(--texto); font-size: 16px; line-height: 1.6; }
+.despues li::before { content: counter(d); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #cfe3fb; color: var(--enlace); font-size: 14px; font-weight: 700; }
+form, #enviado { display: grid; gap: 16px; padding: clamp(22px, 3vw, 30px); border: 1px solid var(--borde); border-radius: 18px; background: #fff; box-shadow: 0 14px 36px #18213d1c; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { display: grid; gap: 5px; font-size: 0.9rem; font-weight: 600; }
+input, textarea, select { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #8595ad; border-radius: 10px; background: #fff; color: var(--tinta); font: inherit; font-size: 16px; font-weight: 400; }
+textarea { height: 116px; min-height: 116px; resize: vertical; }
+#estado { padding: 12px 14px; border-radius: 10px; background: #fdecea; color: #8c1d18; font-size: 0.95rem; line-height: 1.5; }
+#estado:empty { display: none; }
+#enviado { justify-items: center; align-content: center; padding-block: 56px; text-align: center; outline: none; }
+#enviado > svg { width: 60px; height: 60px; padding: 14px; border-radius: 50%; background: #e0f5ec; color: #0a6b45; stroke-width: 2.4; }
+#enviado h3 { font-size: 1.5rem; }
+#enviado p { max-width: 34ch; color: var(--texto); }
+.otro { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--enlace); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ===== Pie ===== */
+footer { position: relative; z-index: 2; padding: 44px 0 28px; background: var(--noche); color: #cfe0f7; font-size: 0.93rem; }
+footer .w { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+footer .marca { color: #fff; }
+footer nav { flex-wrap: wrap; gap: 0 24px; color: #eaf2ff; }
+.legal { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 14px; border-top: 1px solid #2a3a66; line-height: 44px; }
+.datos { display: flex; flex-wrap: wrap; gap: 0 24px; }
+@media (min-width: 700px) and (max-width: 1279px) {
+  footer .w { padding-right: 64px; } /* lugar para los botones flotantes */
+}
+
+/* ===== Botones flotantes ===== */
+#flota, #subir { position: fixed; z-index: 3; display: grid; place-items: center; border-radius: 50%; }
+#flota { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 50px; height: 50px; background: var(--verde); color: #fff; box-shadow: 0 8px 22px #00000040; }
+#subir { right: 18px; bottom: calc(78px + env(safe-area-inset-bottom)); width: 46px; height: 46px; border: 1px solid #e3ebf6; background: #fff; color: var(--azul); box-shadow: 0 8px 22px #18213d24; opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; }
+#subir.ver { opacity: 1; visibility: visible; }
+#barra { display: none; }
+
+/* ===== Celular ===== */
+@media (max-width: 699px), (orientation: landscape) and (max-height: 520px) {
+  .escena { display: none; }
+  .hero .w { grid-template-columns: minmax(0, 1fr); }
+  #cat .w { width: calc(100% - 32px); }
+  #cat .bajada, .card .largo, .card .ej, .card .tags, .card .ver { display: none; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .card, .card summary { border-radius: 14px; }
+  .card summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 14px; padding: 13px 14px; }
+  .card summary .ico { grid-row: span 2; }
+  .card summary h3 { align-self: end; font-size: 17px; line-height: 1.35; letter-spacing: -0.01em; }
+  .card summary p { grid-column: 2; grid-row: 2; align-self: start; font-size: 15px; line-height: 1.4; }
+  .card .corto { display: block; }
+  .card .chev { display: block; grid-column: 3; grid-row: 1 / span 2; width: 20px; height: 20px; color: var(--enlace); }
+  .ayuda { margin-top: 16px; padding: 20px; }
+  .ayuda .boton { width: 100%; }
+  #contacto .w { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 16px; }
+  #contacto .envio { grid-column: 1; grid-row: auto; }
+  #contacto .sub, .empresa { display: none; }
+  #contacto .wa { width: 100%; }
+  .oform { display: block; margin-top: 16px; color: var(--texto); }
+  .par { grid-template-columns: minmax(0, 1fr); }
+  form { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  form .boton { width: 100%; }
+  .mas { margin-top: 12px; }
+  .otra .wa { width: 100%; }
+  #flota, #subir { display: none; }
+  #barra {
+    position: fixed;
+    z-index: 3;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--borde);
+    background: #fff;
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform 0.25s, visibility 0.25s;
+  }
+  #barra.ver { transform: none; visibility: visible; }
+  #barra a { min-height: 48px; padding: 0 12px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+    </style>
     <noscript>
       <style>
         #menu {
@@ -49,7 +462,7 @@
       <span id="avance" aria-hidden="true"></span>
       <div class="w">
         <a class="marca" href="#contenido">
-          <img src="assets/img/logo.webp" width="39" height="38" alt="" />
+          <img src="data:image/webp;base64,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" width="39" height="38" alt="" />
           <span>
             <b>Lumbre</b>
             <small>AI &amp; Tech Solutions</small>
@@ -60,7 +473,6 @@
         </button>
         <nav id="nav" aria-label="Principal">
           <a href="#soluciones">Soluciones</a>
-          <a href="#casos">Casos de uso</a>
           <a href="#proceso">Cómo trabajamos</a>
           <a href="#preguntas">Preguntas</a>
           <a class="boton" href="#contacto">Hacer una consulta</a>
@@ -71,13 +483,13 @@
       <div class="hero" id="inicio">
         <div class="w">
           <div class="texto">
-            <h1>Hacemos que la tecnología trabaje para usted</h1>
+            <h1>Software a medida para ordenar y automatizar su empresa</h1>
             <p>
-              Optimice sus tiempos, reduzca errores y mejore los procesos de su empresa con sistemas, automatizaciones y
-              asistentes con inteligencia artificial diseñados según la forma en que trabaja su equipo.
+              Desarrollamos sistemas de gestión, integraciones y asistentes con inteligencia artificial para PyMEs.
+              Primero entendemos cómo trabaja su equipo; después elegimos la tecnología.
             </p>
             <div class="acciones">
-              <a class="boton" href="#soluciones">Ver servicios</a>
+              <a class="boton" href="#soluciones">Ver soluciones</a>
               <a class="boton claro" href="#contacto">Hacer una consulta</a>
             </div>
           </div>
@@ -95,25 +507,27 @@
               d="M4 6.500l1.500 1.500L8 5M4 12.500L5.500 14 8 11M4 18.500L5.500 20 8 17M12 6.500h8M12 12.500h8M12 18.500h8"
             />
           </symbol>
+          <symbol id="i-ejemplo" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6" /></symbol>
           <symbol id="i-resultado" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" /></symbol>
         </svg>
-        <div class="cat-main" id="soluciones">
-          <h2>Nuestras soluciones</h2>
-          <p class="bajada">Seleccione la que más se acerque a lo que su empresa necesita.</p>
+        <div id="soluciones">
+          <div class="w">
+          <h2>Qué podemos resolver en su empresa</h2>
+          <p class="bajada">Elija la que más se parezca a su caso. Cada una detalla qué incluye y qué resultado puede esperar.</p>
           <div class="grid">
             <details class="card">
               <summary>
-                <div class="top">
-                  <h3>Presencia digital y atención al cliente</h3>
-                  <span class="ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">
                       <rect x="3" y="4" width="18" height="16" rx="3" />
                       <path d="M3 9h18M7 14h6" />
-                    </svg>
-                  </span>
-                </div>
-                <p>Que sus clientes lo encuentren y puedan consultarle con facilidad.</p>
-                <span class="ver" aria-hidden="true">→</span>
+                    </svg></span>
+                <h3><span class="largo">Sitios web, catálogos y turnos en línea</span><span class="corto">Sitios web y turnos</span></h3>
+                <p class="largo">Un sitio rápido y adaptado al celular donde sus clientes ven qué ofrece, consultan y reservan sin llamar.</p>
+                <p class="corto">Que lo encuentren, consulten y reserven.</p>
+                <p class="ej"><b>Ejemplo:</b> en un consultorio, el paciente reserva en línea y recibe el recordatorio por WhatsApp.</p>
+                <span class="tags"><span>Diseño responsive</span><span>Formularios web</span><span>Asistente de consultas</span></span>
+                <span class="ver">Ver qué incluye <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
               </summary>
               <div class="detalle">
                 <p class="lead">Una presencia clara en internet para mostrar lo que hace y recibir consultas.</p>
@@ -162,25 +576,38 @@
                     </div>
                     <p>Sus clientes pueden informarse y pedir un turno sin tener que llamar.</p>
                   </section>
+                  <section class="tarjeta ejemplo">
+                    <div class="top">
+                      <h4>Ejemplo ilustrativo: consultorio o centro de estética</h4>
+                      <span class="ico" aria-hidden="true">
+                        <svg><use href="#i-ejemplo" /></svg>
+                      </span>
+                    </div>
+                    <dl>
+                      <div><dt>Antes</dt><dd>Los turnos se coordinan por mensajes, se superponen horarios y hay ausencias sin aviso.</dd></div>
+                      <div><dt>Qué se implementaría</dt><dd>Reservas en línea, una agenda única y recordatorios automáticos por WhatsApp.</dd></div>
+                      <div><dt>Resultado esperado</dt><dd>Menos mensajes para coordinar, menos superposiciones y pacientes o clientes mejor informados.</dd></div>
+                    </dl>
+                  </section>
                   <a class="cta" href="#contacto" data-interes="presencia">Consultar por esto</a>
                 </div>
               </div>
             </details>
             <details class="card">
               <summary>
-                <div class="top">
-                  <h3>Sistemas de gestión y aplicaciones</h3>
-                  <span class="ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">
                       <rect x="3" y="3" width="7" height="7" rx="1.5" />
                       <rect x="14" y="3" width="7" height="7" rx="1.5" />
                       <rect x="3" y="14" width="7" height="7" rx="1.5" />
                       <rect x="14" y="14" width="7" height="7" rx="1.5" />
-                    </svg>
-                  </span>
-                </div>
-                <p>Ventas, stock y clientes ordenados en un solo lugar.</p>
-                <span class="ver" aria-hidden="true">→</span>
+                    </svg></span>
+                <h3><span class="largo">Sistemas de gestión a medida</span><span class="corto">Sistemas de gestión</span></h3>
+                <p class="largo">Ventas, stock, clientes y cobros en una sola base de datos, con acceso desde la computadora y el celular.</p>
+                <p class="corto">Ventas, stock y clientes en una sola base.</p>
+                <p class="ej"><b>Ejemplo:</b> en un comercio, cada venta descuenta el stock y el sistema avisa qué reponer.</p>
+                <span class="tags"><span>CRM</span><span>Cotizador</span><span>App móvil</span></span>
+                <span class="ver">Ver qué incluye <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
               </summary>
               <div class="detalle">
                 <p class="lead">Programas pensados según la forma en que trabaja su empresa.</p>
@@ -228,22 +655,35 @@
                     </div>
                     <p>Puede consultar cómo está su negocio sin buscar en varios lugares.</p>
                   </section>
+                  <section class="tarjeta ejemplo">
+                    <div class="top">
+                      <h4>Ejemplo ilustrativo: comercio minorista</h4>
+                      <span class="ico" aria-hidden="true">
+                        <svg><use href="#i-ejemplo" /></svg>
+                      </span>
+                    </div>
+                    <dl>
+                      <div><dt>Antes</dt><dd>Las ventas se anotan en un cuaderno y el stock en una planilla que no siempre está al día.</dd></div>
+                      <div><dt>Qué se implementaría</dt><dd>Un sistema que registra cada venta, descuenta el stock y avisa cuando un producto está por agotarse.</dd></div>
+                      <div><dt>Resultado esperado</dt><dd>Información en un solo lugar, menos faltantes inesperados y menos tiempo de control manual.</dd></div>
+                    </dl>
+                  </section>
                   <a class="cta" href="#contacto" data-interes="gestion">Consultar por esto</a>
                 </div>
               </div>
             </details>
             <details class="card">
               <summary>
-                <div class="top">
-                  <h3>Automatización e integración</h3>
-                  <span class="ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">
                       <path d="M4 8a8 8 0 0 1 14-2l2 2M20 3v5h-5M20 16a8 8 0 0 1-14 2l-2-2M4 21v-5h5" />
-                    </svg>
-                  </span>
-                </div>
-                <p>Menos tareas repetidas y menos carga manual de datos.</p>
-                <span class="ver" aria-hidden="true">→</span>
+                    </svg></span>
+                <h3><span class="largo">Automatización e integración de sistemas</span><span class="corto">Automatización</span></h3>
+                <p class="largo">Conectamos las herramientas que ya usa para que los datos pasen de una a otra sin cargarlos a mano.</p>
+                <p class="corto">Sus programas conectados, sin doble carga.</p>
+                <p class="ej"><b>Ejemplo:</b> en una distribuidora, los pedidos de todos los canales entran al mismo lugar.</p>
+                <span class="tags"><span>ETL / ELT</span><span>Chatbots</span><span>Integración por API</span></span>
+                <span class="ver">Ver qué incluye <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
               </summary>
               <div class="detalle">
                 <p class="lead">Conectamos los programas que usa su empresa para no cargar lo mismo varias veces.</p>
@@ -289,20 +729,33 @@
                     </div>
                     <p>Su equipo dedica menos tiempo a copiar datos y se reducen los errores de carga.</p>
                   </section>
+                  <section class="tarjeta ejemplo">
+                    <div class="top">
+                      <h4>Ejemplo ilustrativo: distribuidora o mayorista</h4>
+                      <span class="ico" aria-hidden="true">
+                        <svg><use href="#i-ejemplo" /></svg>
+                      </span>
+                    </div>
+                    <dl>
+                      <div><dt>Antes</dt><dd>Los pedidos llegan por distintos canales y se vuelven a cargar a mano para preparar y facturar.</dd></div>
+                      <div><dt>Qué se implementaría</dt><dd>Una carga de pedidos unificada, conectada con el stock y la facturación.</dd></div>
+                      <div><dt>Resultado esperado</dt><dd>Menos doble carga, menos errores en los pedidos y seguimiento claro de cada entrega.</dd></div>
+                    </dl>
+                  </section>
                   <a class="cta" href="#contacto" data-interes="automatizacion">Consultar por esto</a>
                 </div>
               </div>
             </details>
             <details class="card">
               <summary>
-                <div class="top">
-                  <h3>Datos e inteligencia empresarial</h3>
-                  <span class="ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-6" /></svg>
-                  </span>
-                </div>
-                <p>Información ordenada para decidir con más claridad.</p>
-                <span class="ver" aria-hidden="true">→</span>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-6" /></svg></span>
+                <h3><span class="largo">Tableros e informes de gestión</span><span class="corto">Tableros e informes</span></h3>
+                <p class="largo">Unificamos sus planillas y sistemas en tableros que muestran ventas, productos y clientes con datos al día.</p>
+                <p class="corto">Sus números reunidos y al día.</p>
+                <p class="ej"><b>Ejemplo:</b> un comercio compara las ventas de sus sucursales en un solo tablero.</p>
+                <span class="tags"><span>Business intelligence</span><span>Indicadores (KPI)</span><span>Limpieza de datos</span></span>
+                <span class="ver">Ver qué incluye <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
               </summary>
               <div class="detalle">
                 <p class="lead">Reunimos sus datos y los mostramos en informes fáciles de leer.</p>
@@ -348,20 +801,33 @@
                     </div>
                     <p>Puede ver, por ejemplo, qué productos se venden más y cuáles conviene revisar.</p>
                   </section>
+                  <section class="tarjeta ejemplo">
+                    <div class="top">
+                      <h4>Ejemplo ilustrativo: comercio con varias sucursales</h4>
+                      <span class="ico" aria-hidden="true">
+                        <svg><use href="#i-ejemplo" /></svg>
+                      </span>
+                    </div>
+                    <dl>
+                      <div><dt>Antes</dt><dd>Cada sucursal envía su planilla y el resumen del mes se arma a mano.</dd></div>
+                      <div><dt>Qué se implementaría</dt><dd>Un tablero que reúne las planillas y muestra las ventas por sucursal y por producto.</dd></div>
+                      <div><dt>Resultado esperado</dt><dd>Sucursales comparables sin armar informes a mano y productos a revisar a la vista.</dd></div>
+                    </dl>
+                  </section>
                   <a class="cta" href="#contacto" data-interes="datos">Consultar por esto</a>
                 </div>
               </div>
             </details>
             <details class="card">
               <summary>
-                <div class="top">
-                  <h3>Inteligencia artificial</h3>
-                  <span class="ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15v6M16 18h6" /></svg>
-                  </span>
-                </div>
-                <p>Asistentes que ayudan a responder y a procesar información.</p>
-                <span class="ver" aria-hidden="true">→</span>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15v6M16 18h6" /></svg></span>
+                <h3><span class="largo">Asistentes con inteligencia artificial</span><span class="corto">Asistentes con IA</span></h3>
+                <p class="largo">Asistentes que responden consultas, buscan en sus documentos y extraen datos de facturas, con control de su equipo.</p>
+                <p class="corto">Responden, buscan y leen facturas.</p>
+                <p class="ej"><b>Ejemplo:</b> en un estudio contable, el asistente lee las facturas y una persona las revisa.</p>
+                <span class="tags"><span>Modelos de lenguaje</span><span>Búsqueda en documentos</span><span>OCR de facturas</span></span>
+                <span class="ver">Ver qué incluye <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
               </summary>
               <div class="detalle">
                 <p class="lead">
@@ -412,22 +878,35 @@
                       requieren.
                     </p>
                   </section>
+                  <section class="tarjeta ejemplo">
+                    <div class="top">
+                      <h4>Ejemplo ilustrativo: estudio contable</h4>
+                      <span class="ico" aria-hidden="true">
+                        <svg><use href="#i-ejemplo" /></svg>
+                      </span>
+                    </div>
+                    <dl>
+                      <div><dt>Antes</dt><dd>Los datos de cada factura se copian a mano y encontrar un documento lleva tiempo.</dd></div>
+                      <div><dt>Qué se implementaría</dt><dd>Un asistente que extrae los datos de las facturas y los prepara para que una persona los revise.</dd></div>
+                      <div><dt>Resultado esperado</dt><dd>Menos horas de carga y más tiempo para los casos que requieren criterio.</dd></div>
+                    </dl>
+                  </section>
                   <a class="cta" href="#contacto" data-interes="ia">Consultar por esto</a>
                 </div>
               </div>
             </details>
             <details class="card">
               <summary>
-                <div class="top">
-                  <h3>Infraestructura y soporte tecnológico</h3>
-                  <span class="ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">
                       <path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5" />
-                    </svg>
-                  </span>
-                </div>
-                <p>Cuidamos sus sistemas y lo acompañamos cuando los usa.</p>
-                <span class="ver" aria-hidden="true">→</span>
+                    </svg></span>
+                <h3><span class="largo">Infraestructura, seguridad y soporte</span><span class="corto">Infraestructura y soporte</span></h3>
+                <p class="largo">Servicios en la nube, copias de seguridad y accesos ordenados, con apoyo cuando algo falla.</p>
+                <p class="corto">Copias, accesos y ayuda cuando algo falla.</p>
+                <p class="ej"><b>Ejemplo:</b> en una oficina, los archivos quedan respaldados aunque falle una computadora.</p>
+                <span class="tags"><span>Cloud</span><span>Ciberseguridad</span><span>Backups</span></span>
+                <span class="ver">Ver qué incluye <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
               </summary>
               <div class="detalle">
                 <p class="lead">Ayuda para mantener su tecnología disponible, actualizada y protegida.</p>
@@ -473,11 +952,29 @@
                     </div>
                     <p>Su empresa queda mejor preparada ante fallas y sabe a quién consultar.</p>
                   </section>
+                  <section class="tarjeta ejemplo">
+                    <div class="top">
+                      <h4>Ejemplo ilustrativo: oficina administrativa</h4>
+                      <span class="ico" aria-hidden="true">
+                        <svg><use href="#i-ejemplo" /></svg>
+                      </span>
+                    </div>
+                    <dl>
+                      <div><dt>Antes</dt><dd>Los archivos están en una sola computadora, sin copias, y las contraseñas se comparten.</dd></div>
+                      <div><dt>Qué se implementaría</dt><dd>Copias de seguridad en la nube, accesos ordenados y capacitación para el equipo.</dd></div>
+                      <div><dt>Resultado esperado</dt><dd>Ante una falla, la información está respaldada y se sabe a quién consultar.</dd></div>
+                    </dl>
+                  </section>
                   <a class="cta" href="#contacto" data-interes="soporte">Consultar por esto</a>
                 </div>
               </div>
             </details>
           </div>
+          <div class="ayuda">
+            <p><b>¿No sabe cuál corresponde?</b> Cuéntenos el problema y lo orientamos.</p>
+            <a class="boton" href="#contacto">Hacer una consulta</a>
+          </div>
+        </div>
         </div>
         <dialog id="modal" aria-labelledby="titulo" aria-describedby="descripcion">
           <div class="cabecera">
@@ -491,96 +988,31 @@
           <div class="cuerpo" id="cuerpo"></div>
         </dialog>
       </div>
-      <section id="casos">
-        <div class="w">
-          <h2>Casos de uso: antes y después</h2>
-          <p class="intro">
-            Ejemplos ilustrativos de situaciones frecuentes en una PyME y de cómo podríamos resolverlas.
-          </p>
-          <div class="casos">
-            <article>
-              <h3>Comercio minorista</h3>
-              <dl>
-                <div>
-                  <dt>Situación inicial (Antes)</dt>
-                  <dd>Las ventas se anotan en un cuaderno y el stock en una planilla que no siempre está al día.</dd>
-                </div>
-                <div>
-                  <dt>Qué se implementaría</dt>
-                  <dd>
-                    Un sistema que registra cada venta, descuenta el stock y avisa cuando un producto está por agotarse.
-                  </dd>
-                </div>
-                <div class="res">
-                  <dt>Resultado esperado</dt>
-                  <dd>Información en un solo lugar, menos faltantes inesperados y menos tiempo de control manual.</dd>
-                </div>
-              </dl>
-            </article>
-            <article>
-              <h3>Consultorio o centro de estética</h3>
-              <dl>
-                <div>
-                  <dt>Situación inicial (Antes)</dt>
-                  <dd>Los turnos se coordinan por mensajes, se superponen horarios y hay ausencias sin aviso.</dd>
-                </div>
-                <div>
-                  <dt>Qué se implementaría</dt>
-                  <dd>Reservas en línea, una agenda única y recordatorios automáticos por WhatsApp.</dd>
-                </div>
-                <div class="res">
-                  <dt>Resultado esperado</dt>
-                  <dd>Menos mensajes para coordinar, menos superposiciones y pacientes o clientes mejor informados.</dd>
-                </div>
-              </dl>
-            </article>
-            <article>
-              <h3>Distribuidora o mayorista</h3>
-              <dl>
-                <div>
-                  <dt>Situación inicial (Antes)</dt>
-                  <dd>
-                    Los pedidos llegan por distintos canales y se vuelven a cargar a mano para preparar y facturar.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Qué se implementaría</dt>
-                  <dd>Una carga de pedidos unificada, conectada con el stock y la facturación.</dd>
-                </div>
-                <div class="res">
-                  <dt>Resultado esperado</dt>
-                  <dd>Menos doble carga, menos errores en los pedidos y seguimiento claro de cada entrega.</dd>
-                </div>
-              </dl>
-            </article>
-          </div>
-        </div>
-      </section>
       <section id="proceso">
         <div class="w">
           <h2>Cómo trabajamos</h2>
           <div class="intro">
             <p>
-              Antes de proponer una herramienta, buscamos entender qué ocurre en el día a día: dónde se repite trabajo,
-              qué información se pierde y qué sistemas no se comunican. La tecnología se elige en función de eso.
+              Antes de proponer una herramienta, buscamos entender dónde se repite trabajo, qué información se pierde y
+              qué sistemas no se comunican.
             </p>
           </div>
           <ol class="pasos">
             <li>
               <h3>Comprender</h3>
-              <p>Conversamos sobre su negocio y detectamos qué mejorar.</p>
+              <p>Conversamos sobre su negocio y vemos cómo se hace hoy cada tarea.</p>
             </li>
             <li>
               <h3>Diseñar</h3>
-              <p>Proponemos una solución y definimos con usted su alcance.</p>
+              <p>Definimos con usted el alcance y las etapas antes de programar.</p>
             </li>
             <li>
               <h3>Implementar</h3>
-              <p>Desarrollamos, probamos y ponemos en marcha.</p>
+              <p>Desarrollamos por etapas y su equipo prueba cada una.</p>
             </li>
             <li>
               <h3>Acompañar</h3>
-              <p>Cuando hace falta, ayudamos con ajustes y soporte.</p>
+              <p>Capacitamos, ajustamos y damos soporte según lo acordado.</p>
             </li>
           </ol>
         </div>
@@ -614,18 +1046,22 @@
                 Podemos acompañar con ajustes y soporte cuando sea necesario. Las condiciones se acuerdan en cada caso.
               </p>
             </details>
+            <div class="otra">
+              <p>Si la suya no está, escríbanos y la respondemos.</p>
+              <a class="wa" href="https://wa.me/5491125901712" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2z"/></svg> Preguntar por WhatsApp</a>
+            </div>
           </div>
         </div>
       </section>
       <section id="contacto">
-        <div class="w dos">
-          <div>
-            <h2>Conversemos sobre su caso</h2>
-            <p class="sub">Puede contarnos brevemente qué necesita, aunque todavía no tenga una solución en mente.</p>
-            <p>
-              También puede escribirnos a
-              <a href="mailto:lumbresolutions@gmail.com">lumbresolutions@gmail.com</a>
+        <div class="w">
+          <div class="texto">
+            <h2>Cuéntenos qué necesita resolver</h2>
+            <p class="sub">
+              No hace falta que tenga una solución en mente: alcanza con describir la tarea o el problema.
             </p>
+            <a class="wa" href="https://wa.me/5491125901712" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2z"/></svg> Escribir por WhatsApp</a>
+            <p class="oform">O complete el formulario:</p>
           </div>
           <div class="envio">
             <form
@@ -634,28 +1070,30 @@
               method="POST"
             >
               <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+              <div class="par">
               <label>
                 Nombre
                 <input name="nombre" autocomplete="name" maxlength="80" required />
               </label>
-              <label>
+              <label class="empresa">
                 Empresa (opcional)
                 <input name="empresa" autocomplete="organization" maxlength="80" />
               </label>
+              </div>
               <label>
                 Correo electrónico
                 <input name="email" type="email" autocomplete="email" maxlength="120" required />
               </label>
               <label>
-                Solución de interés (opcional)
+                ¿Sobre qué quiere consultar?
                 <select name="solucion" id="interes">
                   <option value="">No estoy seguro todavía</option>
-                  <option value="presencia">Presencia digital y atención al cliente</option>
-                  <option value="gestion">Sistemas de gestión y aplicaciones</option>
-                  <option value="automatizacion">Automatización e integración</option>
-                  <option value="datos">Datos e inteligencia empresarial</option>
-                  <option value="ia">Inteligencia artificial</option>
-                  <option value="soporte">Infraestructura y soporte tecnológico</option>
+                  <option value="presencia">Sitios web, catálogos y turnos en línea</option>
+                  <option value="gestion">Sistemas de gestión a medida</option>
+                  <option value="automatizacion">Automatización e integración de sistemas</option>
+                  <option value="datos">Tableros e informes de gestión</option>
+                  <option value="ia">Asistentes con inteligencia artificial</option>
+                  <option value="soporte">Infraestructura, seguridad y soporte</option>
                 </select>
               </label>
               <label>
@@ -663,46 +1101,57 @@
                 <textarea name="mensaje" rows="4" maxlength="1200" required></textarea>
               </label>
               <button class="boton">Enviar consulta</button>
-              <p id="estado" role="status"></p>
+              <p id="estado" role="alert"></p>
             </form>
-            <a class="wa" href="https://wa.me/5491125901712" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+            <div id="enviado" tabindex="-1" role="status" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <h3>Consulta enviada</h3>
+              <p>Gracias por escribirnos. La leemos y nos comunicamos con usted.</p>
+              <button class="otro" type="button" id="otra">Enviar otra consulta</button>
+            </div>
+          </div>
+          <div class="mas">
+            <a class="correo" href="mailto:lumbresolutions@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg> lumbresolutions@gmail.com</a>
+            <div class="despues">
+              <h3>Qué pasa después</h3>
+              <ol>
+                <li>Leemos su consulta y nos comunicamos con usted.</li>
+                <li>Coordinamos una conversación para entender el caso.</li>
+                <li>Le proponemos una solución y definimos juntos el alcance.</li>
+              </ol>
+            </div>
           </div>
         </div>
       </section>
     </main>
     <footer>
       <div class="w">
-        <div>
-          <strong>Lumbre</strong>
-          <p>AI &amp; Tech Solutions. Soluciones tecnológicas a medida para empresas.</p>
+        <a class="marca" href="#contenido">
+          <img src="data:image/webp;base64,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" width="39" height="38" alt="" />
+          <span>
+            <b>Lumbre</b>
+            <small>AI &amp; Tech Solutions</small>
+          </span>
+        </a>
+        <nav aria-label="Pie de página">
+          <a href="#soluciones">Soluciones</a>
+          <a href="#proceso">Cómo trabajamos</a>
+          <a href="#preguntas">Preguntas</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="legal">
+          <span>© <span id="anio">2026</span> Lumbre AI &amp; Tech Solutions</span>
+          <span class="datos">
+            <a href="mailto:lumbresolutions@gmail.com">lumbresolutions@gmail.com</a>
+            <a href="https://wa.me/5491125901712" target="_blank" rel="noopener">+54 9 11 2590-1712</a>
+          </span>
         </div>
-        <div class="pie-menu">
-          <nav aria-label="Pie de página">
-            <a href="#soluciones">Soluciones</a>
-            <a href="#casos">Casos de uso</a>
-            <a href="#proceso">Cómo trabajamos</a>
-            <a href="#preguntas">Preguntas</a>
-            <a href="#contacto">Contacto</a>
-          </nav>
-          <div id="pie-datos">
-            <p>
-              Correo:
-              <a href="mailto:lumbresolutions@gmail.com">lumbresolutions@gmail.com</a>
-            </p>
-            <p>Teléfono: [pendiente]</p>
-            <p>
-              WhatsApp:
-              <a href="https://wa.me/5491125901712">5491125901712</a>
-            </p>
-          </div>
-        </div>
-        <p style="width: 100%; max-width: none">
-          ©
-          <span id="anio">2026</span>
-          Lumbre AI &amp; Tech Solutions
-        </p>
       </div>
     </footer>
+    <div id="barra">
+      <a class="wa" href="https://wa.me/5491125901712" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2z"/></svg> WhatsApp</a>
+      <a class="boton" href="#contacto">Consultar</a>
+    </div>
     <a id="flota" href="https://wa.me/5491125901712" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 20l1.3-4A8 8 0 1 1 8 18.700z" />
@@ -712,5 +1161,438 @@
     <a id="subir" href="#contenido" aria-label="Volver arriba">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
     </a>
+    <script>
+/*
+ * Portada: nube de partículas (canvas #red).
+ *
+ * El movimiento de cada punto se calcula en la placa de video (WebGL), así el
+ * hilo principal queda libre para el scroll y los clics. La nube se detiene
+ * cuando la portada no se ve y baja sola la cantidad de puntos si el equipo no
+ * llega a una velocidad fluida. Sin WebGL, o si la persona pidió menos
+ * movimiento, se dibuja una imagen fija. En el celular no se usa.
+ */
+function iniciarPortada() {
+  const canvas = document.getElementById("red");
+  const portada = document.getElementById("inicio");
+  if (!canvas || !portada) return;
+
+  const PUNTOS = 13000;
+  const PUNTOS_MINIMOS = PUNTOS / 8;
+  const VELOCIDAD = 0.3;
+  const DPR_MAXIMO = 2;
+  const COLORES = [
+    [0, 95, 196],
+    [0, 113, 227],
+    [10, 123, 232],
+    [47, 140, 255],
+  ];
+
+  // Cada punto: posición x, y, z sobre una esfera irregular, fase y tono (0 a 3).
+  const datos = new Float32Array(PUNTOS * 5);
+  for (let i = 0; i < PUNTOS; i++) {
+    const altura = Math.random() * 2 - 1;
+    const angulo = Math.random() * Math.PI * 2;
+    const ancho = Math.sqrt(1 - altura * altura);
+    const radio = i % 3 ? 0.85 + 0.2 * Math.random() : Math.cbrt(Math.random());
+    datos.set(
+      [
+        radio * ancho * Math.cos(angulo),
+        radio * altura,
+        radio * ancho * Math.sin(angulo),
+        Math.random() * Math.PI * 2,
+        i % 4,
+      ],
+      i * 5,
+    );
+  }
+
+  const VERTICES = `
+    attribute vec4 punto;
+    attribute float tono;
+    uniform float t, lado;
+    uniform vec3 colores[4];
+    varying vec3 color;
+    void main() {
+      float a = punto.x, b = punto.y, d = punto.z;
+      float onda = 1.0 + 0.22 * sin(a * 3.0 + t * 2.3) * sin(b * 3.0 - t * 1.7)
+                 + 0.16 * sin(d * 4.0 + t * 2.9) + 0.05 * sin(t * 4.0 + punto.w);
+      float giro = t * 0.35 + sin(b * 2.4 + t * 1.3) * 0.9;
+      float c = cos(giro), s = sin(giro);
+      float x = (a * c - d * s) * onda;
+      float z = (a * s + d * c) * onda;
+      float y = b * onda + 0.1 * sin(t * 2.0 + a * 5.0);
+      float cerca = 3.0 / (3.0 + z);
+      gl_Position = vec4(0.66 * x * cerca, -0.66 * y * cerca, 0.0, 1.0);
+      gl_PointSize = 3.0 * (1.0 + tono * 0.35) * cerca * cerca * lado / 430.0;
+      color = tono < 0.5 ? colores[0] : tono < 1.5 ? colores[1] : tono < 2.5 ? colores[2] : colores[3];
+    }`;
+
+  // Un núcleo nítido en el tercio central y un halo tenue alrededor.
+  const FRAGMENTOS = `
+    precision mediump float;
+    varying vec3 color;
+    void main() {
+      vec2 p = abs(gl_PointCoord - 0.5) * 3.0;
+      float nucleo = 1.0 - smoothstep(0.42, 0.58, max(p.x, p.y));
+      float halo = 0.16 * max(0.0, 1.0 - length(p) / 1.5);
+      float alfa = max(nucleo, halo);
+      gl_FragColor = vec4(color * alfa, alfa);
+    }`;
+
+  let gl = null;
+  let uTiempo, uLado;
+
+  function prepararGL() {
+    gl = canvas.getContext("webgl", { antialias: false, depth: false, powerPreference: "low-power" });
+    if (!gl) return false;
+    const programa = gl.createProgram();
+    for (const [tipo, codigo] of [
+      [gl.VERTEX_SHADER, VERTICES],
+      [gl.FRAGMENT_SHADER, FRAGMENTOS],
+    ]) {
+      const shader = gl.createShader(tipo);
+      gl.shaderSource(shader, codigo);
+      gl.compileShader(shader);
+      gl.attachShader(programa, shader);
+    }
+    gl.linkProgram(programa);
+    if (!gl.getProgramParameter(programa, gl.LINK_STATUS)) return false;
+    gl.useProgram(programa);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, datos, gl.STATIC_DRAW);
+    const punto = gl.getAttribLocation(programa, "punto");
+    const tono = gl.getAttribLocation(programa, "tono");
+    gl.enableVertexAttribArray(punto);
+    gl.vertexAttribPointer(punto, 4, gl.FLOAT, false, 20, 0);
+    gl.enableVertexAttribArray(tono);
+    gl.vertexAttribPointer(tono, 1, gl.FLOAT, false, 20, 16);
+
+    uTiempo = gl.getUniformLocation(programa, "t");
+    uLado = gl.getUniformLocation(programa, "lado");
+    gl.uniform3fv(
+      gl.getUniformLocation(programa, "colores"),
+      COLORES.flat().map((v) => v / 255),
+    );
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE); // las luces se suman donde se superponen
+    return true;
+  }
+
+  let puntos = PUNTOS;
+  let lado = 0;
+  let t = 0;
+
+  function dibujar() {
+    gl.viewport(0, 0, lado, lado);
+    gl.uniform1f(uTiempo, t);
+    gl.uniform1f(uLado, lado);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, puntos);
+  }
+
+  // Imagen fija para navegadores sin WebGL.
+  function dibujarFija() {
+    const x = canvas.getContext("2d");
+    if (!x) return;
+    x.globalCompositeOperation = "lighter";
+    for (let i = 0; i < PUNTOS; i++) {
+      const [a, b, d, , tono] = datos.subarray(i * 5, i * 5 + 5);
+      const cerca = 3 / (3 + d);
+      const tam = ((1 + tono * 0.35) * cerca * cerca * lado) / 430;
+      x.fillStyle = `rgb(${COLORES[tono]})`;
+      x.fillRect(lado * (0.5 + 0.33 * a * cerca), lado * (0.5 + 0.33 * b * cerca), tam, tam);
+    }
+  }
+
+  function medir() {
+    const nuevo = Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, DPR_MAXIMO));
+    if (!nuevo || nuevo === lado) return; // en el celular, la barra del navegador dispara "resize" sin cambiar el ancho
+    lado = canvas.width = canvas.height = nuevo;
+    if (gl) dibujar();
+    else dibujarFija();
+  }
+
+  const conGL = prepararGL();
+  if (!conGL) gl = null;
+  medir();
+  addEventListener("resize", medir);
+  if (!conGL) return;
+
+  // ----- Animación -----
+  const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+  const modal = document.getElementById("modal");
+  let cuadro = 0; // id de requestAnimationFrame; 0 = detenida
+  let anterior = 0;
+  let suma = 0;
+  let cuenta = 0;
+  let rendida = false; // el equipo no llega ni con el mínimo: queda fija
+
+  function ajustarCalidad(ms) {
+    if (ms > 250) return; // cambio de pestaña o pausa, no es lentitud
+    suma += ms;
+    if (++cuenta < 40) return;
+    const promedio = suma / cuenta;
+    suma = cuenta = 0;
+    if (promedio > 60 && puntos <= PUNTOS_MINIMOS) rendida = true;
+    else if (promedio > 36) puntos = Math.max(PUNTOS_MINIMOS, puntos >> 1);
+  }
+
+  function paso(ahora) {
+    const ms = anterior ? ahora - anterior : 0;
+    anterior = ahora;
+    if (!modal?.open) {
+      t += Math.min(ms / 1000, 0.05) * VELOCIDAD;
+      ajustarCalidad(ms);
+      dibujar();
+    }
+    cuadro = rendida ? 0 : requestAnimationFrame(paso);
+  }
+
+  function control() {
+    // La portada queda fija detrás de las secciones: se ve hasta scrollear su alto.
+    const seVe = scrollY < portada.offsetHeight;
+    const corre = seVe && canvas.clientWidth > 0 && !menosMovimiento.matches && !rendida && !gl.isContextLost();
+    if (corre && !cuadro) {
+      anterior = 0;
+      cuadro = requestAnimationFrame(paso);
+    } else if (!corre && cuadro) {
+      cancelAnimationFrame(cuadro);
+      cuadro = 0;
+    }
+  }
+
+  addEventListener("scroll", control, { passive: true });
+  addEventListener("resize", control);
+  menosMovimiento.addEventListener("change", control);
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    control();
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    prepararGL();
+    dibujar();
+    control();
+  });
+  control();
+}
+
+// En el celular no hay nube: no se prepara ni se dibuja (la misma condición está en el CSS).
+// Si la ventana pasa a un tamaño mayor, por ejemplo al girar una tableta, se inicia ahí.
+const celular = matchMedia("(max-width: 699px), (orientation: landscape) and (max-height: 520px)");
+if (celular.matches) {
+  celular.addEventListener("change", iniciarPortada, { once: true });
+} else {
+  // Primero se pinta el texto; recién después se prepara la nube.
+  requestAnimationFrame(() => setTimeout(iniciarPortada));
+}
+    </script>
+    <script>
+/* Comportamiento general de la página: menú, scroll, tarjetas, formulario y preguntas. */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+
+  $("anio").textContent = new Date().getFullYear();
+
+  // ----- Menú en celular -----
+  const nav = $("nav");
+  const menu = $("menu");
+
+  function abrirMenu(abierto) {
+    nav.classList.toggle("abierto", abierto);
+    menu.setAttribute("aria-expanded", abierto);
+  }
+  menu.addEventListener("click", () => abrirMenu(!nav.classList.contains("abierto")));
+  nav.addEventListener("click", (e) => {
+    if (e.target.closest("a")) abrirMenu(false);
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("abierto")) {
+      abrirMenu(false);
+      menu.focus();
+    }
+  });
+
+  // ----- Sección actual resaltada en el menú -----
+  if (window.IntersectionObserver) {
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        for (const { target, isIntersecting } of entradas) {
+          nav.querySelector(`a:not(.boton)[href="#${target.id}"]`)?.classList.toggle("activo", isIntersecting);
+        }
+      },
+      { rootMargin: "-45% 0px -50%" },
+    );
+    document.querySelectorAll("section[id], #soluciones").forEach((s) => observador.observe(s));
+  }
+
+  // ----- Scroll: barra de avance, botón "subir" y desvanecido de la portada -----
+  // Las medidas se toman una vez y se renuevan solo si cambia el tamaño; el scroll
+  // escribe únicamente transform y opacity, que no obligan a recalcular la página.
+  const ALTO_CABECERA = 76;
+  const avance = $("avance");
+  const subir = $("subir");
+  const portada = $("inicio");
+  const contenidoPortada = portada.querySelector(".w");
+  const barra = $("barra");
+  const contacto = $("contacto");
+  let recorrido = 0;
+  let finPortada = 0;
+  let inicioContacto = 0;
+  let inicioDesvanecido = 0;
+  let pendiente = false;
+
+  function alScrollear() {
+    pendiente = false;
+    const y = scrollY;
+    avance.style.transform = `scaleX(${recorrido > 0 ? Math.min(y / recorrido, 1) : 0})`;
+    subir.classList.toggle("ver", y > 600);
+    // Celular: la barra aparece al pasar la portada y se va al llegar a Contacto.
+    barra.classList.toggle("ver", y > finPortada && y < inicioContacto);
+    if (menosMovimiento.matches) return;
+    const p = Math.min(Math.max(0, y - inicioDesvanecido) / (innerHeight * 0.8), 1);
+    contenidoPortada.style.opacity = 1 - p * 0.75;
+    contenidoPortada.style.transform = p ? `translateY(${p * -50}px) scale(${1 + p * 0.05})` : "";
+  }
+  function medir() {
+    const alto = portada.offsetHeight;
+    finPortada = alto * 0.6;
+    inicioContacto = contacto.offsetTop - innerHeight * 0.7;
+    recorrido = document.documentElement.scrollHeight - innerHeight;
+    inicioDesvanecido = Math.max(0, alto + ALTO_CABECERA - innerHeight);
+    portada.style.top = `${Math.min(ALTO_CABECERA, innerHeight - alto)}px`;
+    alScrollear();
+  }
+  addEventListener(
+    "scroll",
+    () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(alScrollear);
+    },
+    { passive: true },
+  );
+  addEventListener("resize", medir);
+  // El alto total cambia al abrir una pregunta o agrandar el cuadro de texto.
+  if (window.ResizeObserver) new ResizeObserver(medir).observe(document.body);
+  medir();
+
+  // ----- Tarjetas de soluciones: el detalle se abre en una ventana -----
+  const modal = $("modal");
+  const cuerpo = $("cuerpo");
+  const quitarSeleccion = () => document.querySelectorAll(".card.sel").forEach((c) => c.classList.remove("sel"));
+
+  document.querySelectorAll(".card").forEach((card) => {
+    card.querySelector("summary").addEventListener("click", (e) => {
+      if (!modal.showModal) return; // navegador sin <dialog>: la tarjeta se despliega
+      e.preventDefault();
+      $("titulo").textContent = card.querySelector("h3 .largo").textContent;
+      $("icono").replaceChildren(card.querySelector(".ico svg").cloneNode(true));
+      $("descripcion").textContent = card.querySelector(".lead").textContent;
+      cuerpo.replaceChildren(card.querySelector(".tarjetas").cloneNode(true));
+      quitarSeleccion();
+      card.classList.add("sel");
+      modal.classList.remove("sale");
+      modal.showModal();
+      cuerpo.scrollTop = 0;
+    });
+  });
+
+  function cerrarModal() {
+    if (!modal.open || modal.classList.contains("sale")) return;
+    modal.classList.add("sale");
+    setTimeout(() => {
+      const y = scrollY;
+      modal.close();
+      // Al cerrar, el navegador devuelve el foco a la tarjeta y puede correr la página: se la deja donde estaba.
+      scrollTo({ top: y, behavior: "instant" });
+      modal.classList.remove("sale");
+      quitarSeleccion();
+    }, 200);
+  }
+  modal.querySelector(".cerrar").addEventListener("click", cerrarModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) cerrarModal(); // clic afuera
+  });
+  modal.addEventListener("cancel", (e) => {
+    e.preventDefault(); // tecla Escape
+    cerrarModal();
+  });
+
+  // ----- "Consultar por esto": lleva al formulario con la solución ya elegida -----
+  document.addEventListener("click", (e) => {
+    const boton = e.target.closest(".cta");
+    if (!boton) return;
+    e.preventDefault();
+    $("interes").value = boton.dataset.interes;
+    if (modal.open) modal.close();
+    quitarSeleccion();
+    enviado.hidden = true;
+    form.hidden = false;
+    setTimeout(() => {
+      $("contacto").scrollIntoView();
+      $("form").elements.nombre.focus({ preventScroll: true });
+    }, 0);
+  });
+
+  // ----- Envío del formulario sin salir de la página -----
+  // Google no permite leer su respuesta desde otro sitio: se sabe que la consulta salió,
+  // pero no si el script la procesó. Sin JavaScript, el formulario se envía como siempre.
+  const form = $("form");
+  const estado = $("estado");
+  const enviado = $("enviado");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const boton = form.querySelector("button");
+    if (boton.disabled) return;
+    boton.disabled = true;
+    boton.textContent = "Enviando…";
+    estado.textContent = "";
+    try {
+      await fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) });
+      form.reset();
+      enviado.style.minHeight = `${form.offsetHeight}px`; // mismo alto que el formulario: la página no salta
+      form.hidden = true;
+      enviado.hidden = false;
+      enviado.focus({ preventScroll: true });
+      enviado.scrollIntoView({ block: "center" });
+    } catch {
+      estado.textContent =
+        "No pudimos enviar su consulta. Revise la conexión e intente de nuevo, o escríbanos por WhatsApp.";
+    }
+    boton.disabled = false;
+    boton.textContent = "Enviar consulta";
+  });
+  $("otra").addEventListener("click", () => {
+    enviado.hidden = true;
+    form.hidden = false;
+    form.elements.nombre.focus();
+  });
+
+  // ----- Preguntas frecuentes: apertura y cierre suaves -----
+  document.querySelectorAll("#preguntas details").forEach((d) => {
+    const pregunta = d.querySelector("summary");
+    let animacion;
+    pregunta.addEventListener("click", (e) => {
+      if (!d.animate || menosMovimiento.matches) return;
+      e.preventDefault();
+      const abre = !d.open || d.classList.contains("cerrando");
+      const desde = d.offsetHeight;
+      animacion?.cancel();
+      d.open = true;
+      d.classList.toggle("cerrando", !abre);
+      const hasta = abre ? d.offsetHeight : pregunta.offsetHeight;
+      d.style.overflow = "hidden";
+      animacion = d.animate({ height: [`${desde}px`, `${hasta}px`] }, { duration: 320, easing: "ease" });
+      animacion.onfinish = () => {
+        d.open = abre;
+        d.classList.remove("cerrando");
+        d.style.overflow = "";
+      };
+    });
+  });
+})();
+    </script>
   </body>
 </html>
